@@ -22,7 +22,7 @@ Output:
 
 ````
 
-Additionaly a hosted version of this can be found on [Learning Latin](https://learninglatin.net/translate)
+Additionaly a hosted version of Open Words can be found on [Learning Latin](https://learninglatin.net/translate).
 
 ## What needs to be done?
 
