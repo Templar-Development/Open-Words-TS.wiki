@@ -1,0 +1,37 @@
+# Latin to English
+
+The `parseLine` method takes a string of space-separated Latin words, splits them into individual words, and calls the `parse` method for each word. The `parse` method takes a single Latin word as input, looks up the word in the `WordsDict`, and returns an object containing the Latin word and its English translation.
+
+The method first uses the `splitEnclitics` method to split the input text into a stem and any enclitics (small words attached to the end of a word). The method then checks if the stem is a unique Latin word by searching through a list of unique Latin words. If the stem is unique, the method returns a list of English definitions for that word. If the stem is not unique, the method searches through a list of inflections and stems to find all possible Latin words that could correspond to the input Latin text, and then returns a list of English definitions for each of those possible Latin words.
+
+The `latinToEnglish` method is called by the `parse` method and is responsible for finding the English translation of a given Latin word. It first splits the input text into a stem and any enclitics (small words attached to the end of a word). Then checks if the word is in the list of unique words (i.e., words that don't follow standard inflectional patterns), and returns the English definition if it is. If the word is not in the list of unique words, it calls the `findForms` method to find the inflected forms of the word and look them up in the `WordsDict`.
+
+The `findForms` method takes a Latin word as input and attempts to find all of its inflected forms by appending various Latin endings to the word. It first looks up the Latin endings that match the end of the input word in the `Inflects` data structure. It then searches for Latin stems in the `Stems` data structure that match the remaining part of the word after removing the matched ending. It generates all possible combinations of stems and endings and looks them up in the `WordsDict`. If no matches are found, it calls the `reduce` method to remove suffixes from the input word and try again.
+
+The `reduce` method attempts to remove Latin suffixes from the input word and recursively call the `findForms` method until it finds a match or cannot reduce the word any further.
+
+Finally, the `parse` method formats the output object by calling the `Formatter` class's `formatOutput` method if the `formatted` parameter is true, and returns an object containing the original Latin word and its English definition.
+
+# English to Latin
+
+Work in progress.
+
+# Formatting
+
+After the `parse` method has found the information on the requested word, it calls the `Formatter` class's `formatOutput` method to format the output. The `formatOutput` method takes the output object from the `parse` method and formats it to make it more readable.
+
+## Format Output
+
+The `formatOutput` method takes two parameters: `out`, which represents the array of words to format, and `type`, which is an optional string parameter that defaults to "condensed". The method iterates over each word in the `out` array, creates a new object representing the word in the new format, and pushes it into a new array called `newOut`. The new object has three properties: `orth`, `senses`, and `infls`.
+
+The `orth` property is an array of strings representing the different parts of the word (e.g. root, prefix, suffix). The `senses` property is an array of objects that represent the different meanings of the word. Finally, the `infls` property is an array of objects representing the different inflected forms of the word (e.g. plural, past tense, present participle).
+
+If the input word has inflected forms associated with it, the function formats the inflected forms and pushes them into the `infls` property of the new object. Otherwise, it creates a default inflected form based on the part of speech of the word.
+
+## Format Morph
+
+The `formatMorph` function takes an object representing a word in the new format and formats the `infls` property to be more useful and relevant. For each inflected form in the `infls` array, the function translates the `form` property into a more human-readable format and sets the `pos` property to the part of speech of the word. It also translates the `pos` property from a two-letter code to a more human-readable string.
+
+## Format Form
+
+The `formatForm` function takes two parameters: `form`, which represents the inflected form of the word, and `pos`, which represents the part of speech of the word. The function returns an object representing the inflected form of the word in a more useful and relevant format. The format of the returned object depends on the part of speech of the word. If the word is a noun, pronoun, adjective, or number, the function returns an object with properties `declension`, `number`, and `gender`. If the word is a verb, the function returns an object with properties `person`, `number`, `mood`, `voice`, and `tense`. If the word is a participle, the function returns an object with properties `declension`, `number`, `gender`, `tense`, and `voice`. If the word is not a noun, pronoun, adjective, number, verb, or participle, the function returns an object with a single `form` property that contains the inflected form of the word as a string. The function uses helper functions `transDeclensions`, `transNumber`, `transGender`, `transTense`, and `transVoice` to translate the two-letter codes used in the inflected forms into more human-readable strings.
