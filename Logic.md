@@ -1,6 +1,8 @@
-# Latin to English
+# Translation
 
-The `parseLine` method takes a string of space-separated Latin words, splits them into individual words, and calls the `parse` method for each word. The `parse` method takes a single Latin word as input, looks up the word in the `WordsDict`, and returns an object containing the Latin word and its English translation.
+The `parseLine` method takes a string of space-separated words, and a direction paramiter, `lte` for latin to english, or `etl` for english to latin. Then it splits the words list into individual words, and calls the `parse` method for each word. The `parse` method takes a single word and direction as input, then calls the respective function for each direction, `latinToEnglish` or `englishToLatin`. The result is returned from the translation functions. The `parse` method then determines if the the result should be formated, and then returns an object containing the original word and its translation.
+
+## Latin to English
 
 The `latinToEnglish` method is called by the `parse` method and is responsible for finding the English translation of a given Latin word. It first splits the input text into a stem and any enclitics (small words attached to the end of a word). Then checks if the word is in the list of unique words (i.e., words that don't follow standard inflectional patterns), and returns the English definition if it is. If the word is not in the list of unique words, it calls the `findForms` method to find the inflected forms of the word and look them up in the `WordsDict`.
 
@@ -10,9 +12,13 @@ The `reduce` method attempts to remove Latin suffixes from the input word and re
 
 Finally, the `parse` method formats the output object by calling the `Formatter` class's `formatOutput` method if the `formatted` parameter is true, and returns an object containing the original Latin word and its English definition.
 
-# English to Latin
+## English to Latin
 
-Work in progress.
+The `englishToLatin` method is called by the `parse` method and is responsible for finding the Latin translation of a given English word. It first checks if the word is in the `senses` from the list of `unique` words (i.e., words that don't follow standard inflectional patterns), and returns the Latin word and definition as the translation if it is. If the word is not in the list of unique words, it calls the `lookupWord` method.
+
+The `lookupWord` method takes an English word as input and attempts to find the Latin translation of the word by looking up the word in the `senses` of `WordsDict`. When a deffinition with the word is found, it along with the Latin word are added to the output object.
+
+**NOTE:** Formating this is not yet supported
 
 # Formatting
 
