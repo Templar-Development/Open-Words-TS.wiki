@@ -4,13 +4,13 @@ The `parseLine` method takes a string of space-separated words, and a direction 
 
 ## Latin to English
 
-The `latinToEnglish` method is called by the `parse` method and is responsible for finding the English translation of a given Latin word. It first splits the input text into a stem and any enclitics (small words attached to the end of a word). Then checks if the word is in the list of unique words (i.e., words that don't follow standard inflectional patterns), and returns the English definition if it is. If the word is not in the list of unique words, it calls the `findForms` method to find the inflected forms of the word and look them up in the `WordsDict`.
+The `latinToEnglish` method is called by the `parse` method and is responsible for finding the English translation of a given Latin word. It first splits the input text into a stem and any enclitics (small words attached to the end of a word). Then checks if the word is in the list of unique words (i.e., words that don't follow standard inflectional patterns), and returns the English definition if it is. If the word is not in the list of unique words, it calls the `findForms` method to find the inflected forms of the word and look them up in the `WordsDict`. If no match is found, and the word starts with `i`, it will be replaced with `j` and searched again. After all word lookups are complete, the `onlyRomanDigits` method, from tricks is used, if true, the word is converted to a number with the `evaluateRomanNumeral` method, from tricks, the result is formatted and pushed to `out`.
 
 The `findForms` method takes a Latin word as input and attempts to find all of its inflected forms by appending various Latin endings to the word. It first looks up the Latin endings that match the end of the input word in the `Inflects` data structure. It then searches for Latin stems in the `Stems` data structure that match the remaining part of the word after removing the matched ending. It generates all possible combinations of stems and endings and looks them up in the `WordsDict`. If no matches are found, it calls the `reduce` method to remove suffixes from the input word and try again.
 
 The `reduce` method attempts to remove Latin suffixes from the input word and recursively call the `findForms` method until it finds a match or cannot reduce the word any further.
 
-Finally, the `parse` method formats the output object by calling the `Formatter` class's `formatOutput` method if the `formatted` parameter is true, and returns an object containing the original Latin word and its English definition.
+Finally, the `parse` method formats the output (`out`) object by calling the `Formatter` class's `formatOutput` method if the `formatted` parameter is true, and returns an object containing the original Latin word and its English definition.
 
 ## English to Latin
 
