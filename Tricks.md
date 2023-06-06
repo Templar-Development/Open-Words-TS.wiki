@@ -90,30 +90,50 @@ Not XCL for 140, but CXL
 ### Legal in Ones Position
 
 I
+<br>
 II
+<br>
 III
+<br>
 IIII 
+<br>
 IV
+<br>
 V
+<br>
 VI
+<br>
 VII
+<br>
 VIII
-VIII 
+<br>
+VIII
+<br>
 IX
 
 
 ### Legal in Tens Position
 
 X
+<br>
 XX
+<br>
 XXX
+<br>
 XXXX 
+<br>
 XL
+<br>
 L
+<br>
 LX
+<br>
 LXX
+<br>
 LXXX
+<br>
 LXXXX 
+<br>
 XC
 
 </details>
