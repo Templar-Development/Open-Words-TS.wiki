@@ -44,7 +44,7 @@ Returns: `String` (modified string)
 
 The `switchUorV` method allows for U's and V's to be treated the same. If the string contains V's but no U's, all V's are replaced with U's. If the string contains U's and V's or only U's, all U's are replaced with V's. The method then returns the modified string.
 
-## Evaluate Roman Numerals
+## Evaluate Roman Numerals (public):
 Requires: `String` (any string)
 <br>
 Returns: `int`
