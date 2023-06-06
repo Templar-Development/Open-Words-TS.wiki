@@ -1,5 +1,7 @@
 # Parser
 
+`WordsDict`, `LatinAddons`, `Stems`, `Uniques`, `Inflects` and `English`, are all imported here. `Stems` and `Inflects` endings, are both sorted by length, for parsing purposes.
+
 ## Parse Line (public):
 
 Requires: `line` (string of text to be translated)
