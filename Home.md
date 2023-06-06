@@ -1,6 +1,8 @@
 # What is Open Words TS?
 
-Open Words TS is a latin dictionary parser based off of [Open Words](https://github.com/ArchimedesDigital/open_words). It provides a detailed analysis of latin words, including definitions, parts of speech, and inflectional forms.The dictionary contains over 39000 entries, as would be counted in an ordinary dictionary. This expands to almost twice that number of individual stems and, through additional word construction with hundreds of prefixes and suffixes, may generate more, leading to many hundreds of thousands of ‘words’ that can be formed by declension and conjugation. This version of WORDS provides a tool to help in translations for the Latin student.
+<!--TODO: add a section explain some of my language, ex: pos -> part of speech, infls -> inflections etc... -->
+
+Open Words TS is a Latin dictionary parser based off of [Open Words](https://github.com/ArchimedesDigital/open_words). It provides a detailed analysis of Latin words, including definitions, parts of speech, and inflectional forms. The dictionary contains over 39000 entries, as would be counted in an ordinary dictionary. This expands to almost twice that number of individual stems and, through additional word construction with hundreds of prefixes and suffixes, may generate more, leading to many hundreds of thousands of ‘words’ that can be formed by declension and conjugation. This version of WORDS provides a tool to help in translations for the Latin student.
 
 ## How to use Open Words TS
 
@@ -22,14 +24,11 @@ Output:
 
 ````
 
-Additionaly a hosted version of Open Words can be found on [Learning Latin](https://learninglatin.net/translate).
+Additionally a hosted version of Open Words can be found on [Learning Latin](https://learninglatin.net/translate).
 
 ## What needs to be done?
 
-    - Add English to Latin translation.
     - Filter the results more, to prevent irrelevant results.
-    - Handel macrons (macrons should be replaced with coresponding normal letter).
-    - Handel weird characters (everything that is not a letter or a space should be removed).
+    - Handel macrons (macrons should be replaced with corresponding normal letter).
     - Improve the dictionary loops from O(n).
     - Create types / interfaces for everything.
-    - Clean up the code.
