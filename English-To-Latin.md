@@ -15,7 +15,7 @@ First the `englishToLatin` method creates two empty objects, `listOfWords` and `
 
 Requires: `listOfWords` (list of discovered words)
 <br>
-Returns `listOfWords` (list of discovered words weighed by frequency)
+Returns: `listOfWords` (list of discovered words weighed by frequency)
 
 The `weighWords` method, is used to prioritize words in the output list. The `calculateTrueFrequency` method is used to find the `frequency` of the word, words with a higher frequency are placed higher in the list. After all the words are ordered, the list is returned.
 
@@ -23,7 +23,7 @@ The `weighWords` method, is used to prioritize words in the output list. The `ca
 
 Requires: `listOfWords` (list of discovered words)
 <br>
-Returns `listOfWords` (list of discovered words without duplicates)
+Returns: `listOfWords` (list of discovered words without duplicates)
 
 The `removeDuplicateWords` method first creates an empty Map object called `entriesMap`. It then iterates over each entry in the input data array. For each entry, it calculates a unique `key` based on the `wid` property and the `true frequency` from the `calculateTrueFrequency` method. If the `entriesMap` does not already contain an entry with the same `key`, or if the existing entry has a lower `true frequency` value than the current entry, the current entry is added to the `entriesMap` with the `key` as its identifier. Finally, the method returns an array of the values in the `entriesMap`. This results in an array of unique entries with the lowest `true frequency` value for each `wid` value.
 
@@ -31,7 +31,7 @@ The `removeDuplicateWords` method first creates an empty Map object called `entr
 
 Requires: `word` (English word data)
 <br>
-Returns `number` (true frequency)
+Returns: `number` (true frequency)
 
 The `calculateTrueFrequency` method, is used to determine that the definitions should be ordered in the output. The true frequency is calculated by taking the `frequency` of the word, adding it to its `compound` value, between 0 and 15, increasing the more pure the word is, and subtracting the `semi` value, whether or not, the meaning is set of by a semicolon in the definition. Then the calculated value is returned.
 
@@ -39,6 +39,6 @@ The `calculateTrueFrequency` method, is used to determine that the definitions s
 
 Requires: `listOfWords` (list of discovered words)
 <br>
-Returns `listOfWords` (list of discovered words with definitions)
+Returns: `listOfWords` (list of discovered words with definitions)
 
 The `findEnglishWordDefs` method, iterates over every word in `listOfWords`, then finds a word in `wordsDict` that has the same `id` as the `wid` of the current word from `listOfWords`. When a match is found, the Latin definition is added to the `listOfWords` as definition of the word. After all the words have been checked, the `listOfWords` with definitions is returned.
