@@ -24,28 +24,28 @@ Returns: `int` (value of the digit)
 The `romanDigitToNumber` method takes a roman digit as input and returns the corresponding number. Possibl inputs are: `I`, `V`, `X`, `L`, `C`, `D`, `M`. If the input is not a roman digit, the method returns 0.
 
 ## Only Roman Digits (public):
-Requires: `String` (any string)
+Requires: `string` (any string)
 <br>
 Returns: `boolean`
 
 The `onlyRomanDigits` method takes a string as input and returns true if the string only contains roman digits, and false if it contains any other characters.
 
 ## Switch First I or J (public):
-Requires: `String` (any string)
+Requires: `string` (any string)
 <br>
-Returns: `String` (modified string)
+Returns: `string` (modified string, only if I or J are first)
 
-The `switchFirstIorJ` method allows for I's and J's to be treated the same. If the first character is an I it is replaced with a J, and if the first character is a J it is replaced with an I. The method then returns the modified string.
+The `switchFirstIorJ` method allows for I's and J's to be treated the same. If the first character is an I it is replaced with a J, and if the first character is a J it is replaced with an I. If the first letter is not I or J, the original `string` is returned. If it is not, then the switched `string` is returned.
 
 ## Switch U or V (public):
-Requires: `String` (any string)
+Requires: `string` (any string)
 <br>
-Returns: `String` (modified string)
+Returns: `string` (modified string)
 
 The `switchUorV` method allows for U's and V's to be treated the same. If the string contains V's but no U's, all V's are replaced with U's. If the string contains U's and V's or only U's, all U's are replaced with V's. The method then returns the modified string.
 
 ## Evaluate Roman Numerals (public):
-Requires: `String` (any string)
+Requires: `string` (any string)
 <br>
 Returns: `int`
 
